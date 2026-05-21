@@ -7,6 +7,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.bryactividad4.databinding.ActivityMainBinding
+import android.widget.Toast
 
 class MainActivity : AppCompatActivity() {
     lateinit var binding: ActivityMainBinding
@@ -22,17 +23,20 @@ class MainActivity : AppCompatActivity() {
         }
 
         binding.rvwNews.layoutManager = LinearLayoutManager(this)
-        binding.rvwNews.adapter = NoticiaAdapter(getNews())
+        binding.rvwNews.adapter = NoticiaAdapter(getNews(),
+            onNoticiaClicked = {noticia -> Toast.makeText(this, "Clic en: ${noticia.title}",
+            Toast.LENGTH_SHORT).show()
+        })
+
     }
     fun getNews():List<Noticia> {
-        val noticias = listOf(Noticia("Titulo 1 ","Descripcion 1"),
-        Noticia("Titulo 2 ","Descripcion 1"),
-        Noticia("Titulo 3 ","Descripcion 1"),
-        Noticia("Titulo 4 ","Descripcion 1"),
-        Noticia("Titulo 5 ","Descripcion 1"),
-        Noticia("Titulo 6 ","Descripcion 1"),
-        Noticia("Titulo 1 ","Descripcion 1")
-                )
-            return noticias
+
+        val noticias =mutableListOf<Noticia>()
+
+        for(i in 1..60){
+            noticias.add(Noticia("Titulo $i", "Descripción $i"))
+
+        }
+        return noticias
     }
 }
